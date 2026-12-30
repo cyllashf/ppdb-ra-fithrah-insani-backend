@@ -190,7 +190,8 @@ async function submitRegistration(payload, uploadedFiles = null, options = {}) {
       });
     }
 
-    const todayIso = new Date().toISOString().slice(0, 10);
+    // Tanggal daftar mengikuti WIB, bukan UTC.
+    const todayIso = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
     const initialNote = 'Formulir pendaftaran telah diterima sistem. Menunggu verifikasi berkas oleh panitia.';
 
     return await withTransaction(async (conn) => {

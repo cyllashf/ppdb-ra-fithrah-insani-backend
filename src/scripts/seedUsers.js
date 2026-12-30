@@ -21,6 +21,14 @@ const DEMO_USERS = [
 ];
 
 async function runSeed() {
+  // Jangan pernah memasang password demo pada database production.
+  if (
+    process.env.NODE_ENV === 'production' &&
+    !(process.env.SEED_ADMIN_PASSWORD && process.env.SEED_PANITIA_PASSWORD)
+  ) {
+    throw new Error('Pada production, SEED_ADMIN_PASSWORD dan SEED_PANITIA_PASSWORD wajib diisi.');
+  }
+
   const saltRounds = 10;
 
   for (const account of DEMO_USERS) {

@@ -14,7 +14,13 @@ const pool = mysql.createPool({
   idleTimeout: 60000,
   queueLimit: 0,
   connectTimeout: 5000,
+  // Wajib untuk MySQL 8+/9 (caching_sha2_password) tanpa TLS. Database hanya
+  // diakses lewat jaringan privat.
+  allowPublicKeyRetrieval: true,
   timezone: '+07:00',
+  // Kolom DATE (tanggal lahir, tanggal daftar) dibaca sebagai teks agar tidak
+  // mundur sehari saat diubah ke UTC.
+  dateStrings: ['DATE'],
   charset: 'utf8mb4',
 });
 
